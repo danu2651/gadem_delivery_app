@@ -8,10 +8,10 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
-// This tells the server to serve your HTML/CSS/Images from the public folder
+// this  for the html/css......
 app.use(express.static(path.join(__dirname, "../public")));
 
-// 1. Student: Get Menu
+//  Student: Get Menu
 app.get("/api/menu", async (req, res) => {
   try {
     const allItems = await pool.query(
@@ -23,7 +23,7 @@ app.get("/api/menu", async (req, res) => {
   }
 });
 
-// 2. Student: Place Order
+// Student: Place Order
 app.post("/api/orders", async (req, res) => {
   try {
     const { customer_name, dorm_block, phone_number, item_id } = req.body;
@@ -37,7 +37,7 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
-// 3. Admin: See Orders
+// Admin: See Orders
 app.get("/api/admin/orders", async (req, res) => {
   try {
     const orders = await pool.query(
@@ -63,7 +63,7 @@ app.post("/api/admin/menu", async (req, res) => {
   }
 });
 
-// 5. Admin: DELETE a menu item (NEW)
+//  Admin: DELETE a menu item (NEW)
 app.delete("/api/admin/menu/:id", async (req, res) => {
   try {
     const { id } = req.params;
