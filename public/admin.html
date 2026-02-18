@@ -136,7 +136,7 @@
         window.location.href = "index.html";
       }
 
-      // LOAD MENU ITEMS (With Remove Button)
+      //  MENU ITEMS (With Remove Button)
       async function loadAdminMenu() {
         try {
           const response = await fetch("/api/menu");
@@ -177,7 +177,7 @@
               method: "DELETE",
             });
             if (res.ok) {
-              loadAdminMenu(); // Refresh only the menu list
+              loadAdminMenu(); 
             }
           } catch (err) {
             alert("Error deleting item");
@@ -229,7 +229,7 @@
           if (res.ok) {
             alert("Food Added Successfully!");
             document.getElementById("foodForm").reset();
-            loadAdminMenu(); // Refresh the list without reloading page
+            loadAdminMenu(); 
           }
         } catch (err) {
           alert("Error adding food.");
@@ -240,7 +240,7 @@
       loadAdminMenu();
       loadOrders();
 
-      // Refresh orders every 30 seconds
+      
       setInterval(loadOrders, 30000);
     </script>
   </body>
