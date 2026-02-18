@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GADEM | Manager Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #080808;
+        color: white;
+        font-family: "Space Grotesk", sans-serif;
+        padding: 5%;
+      }
+      h1 {
+        color: #556b2f;
+        border-bottom: 2px solid #556b2f;
+        padding-bottom: 10px;
+      }
+      .section {
+        margin-bottom: 50px;
+        background: #121212;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #222;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #222;
+      }
+      input,
+      textarea,
+      select {
+        background: #000;
+        border: 1px solid #333;
+        color: white;
+        padding: 10px;
+        width: 100%;
+        margin: 5px 0;
+        font-family: inherit;
+      }
+      button {
+        background: #556b2f;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #6b8e23;
+      }
+      .delete-btn {
+        background: #ff4444;
+        padding: 5px 10px;
+        font-size: 0.8rem;
+      }
+      .delete-btn:hover {
+        background: #cc0000;
+      }
+      .menu-item-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px;
+        border-bottom: 1px solid #222;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Manager Dashboard</h1>
+
+    <div class="section">
+      <h2>Post New Food Item</h2>
+      <form id="foodForm">
+        <input type="text" id="foodName" placeholder="Food Name" required />
+        <textarea id="foodDesc" placeholder="Description"></textarea>
+        <input
+          type="number"
+          id="foodPrice"
+          placeholder="Price (ETB)"
+          required
+        />
+        <input
+          type="text"
+          id="foodImage"
+          placeholder="Image Filename (e.g., pizza.jpg)"
+        />
+        <select id="foodCategory">
+          <option value="Special">Daily Special</option>
+          <option value="Basic">All Day Basic</option>
+        </select>
+        <button type="submit" style="width: 100%; margin-top: 15px">
+          Add to Menu
+        </button>
+      </form>
+    </div>
+
+    <div class="section">
+      <h2>Current Menu Items</h2>
+      <div id="adminMenuList">
+        <p style="color: #888">Loading menu...</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Incoming Orders</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Dorm</th>
+            <th>Item ID</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="orderBody"></tbody>
+      </table>
+    </div>
+
+    <script>
+      // AUTHENTICATION
+      const password = prompt("Enter Manager Password:");
+      if (password !== "1234") {
+        alert("Wrong password!");
+        window.location.href = "index.html";
+      }
+
+      // LOAD MENU ITEMS (With Remove Button)
+      async function loadAdminMenu() {
+        try {
+          const response = await fetch("/api/menu");
+          const items = await response.json();
+          const list = document.getElementById("adminMenuList");
+          list.innerHTML = "";
+
+          if (items.length === 0) {
+            list.innerHTML = '<p style="color: #888">Menu is empty.</p>';
+            return;
+          }
+
+          items.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "menu-item-row";
+            row.innerHTML = `
+                <div>
+                    <strong style="color: #556b2f;">[${item.category}]</strong> 
+                    <span style="margin-left: 10px;">${item.name}</span>
+                    <span style="color: #888; margin-left: 10px;">— ${item.price} ETB</span>
+                </div>
+                <button onclick="deleteItem(${item.id})" class="delete-btn">REMOVE</button>
+            `;
+            list.appendChild(row);
+          });
+        } catch (err) {
+          console.error("Error loading menu:", err);
+        }
+      }
+
+      // DELETE FOOD ITEM
+      async function deleteItem(id) {
+        if (
+          confirm("Is this item sold out? This will remove it from the menu.")
+        ) {
+          try {
+            const res = await fetch(`/api/admin/menu/${id}`, {
+              method: "DELETE",
+            });
+            if (res.ok) {
+              loadAdminMenu(); // Refresh only the menu list
+            }
+          } catch (err) {
+            alert("Error deleting item");
+          }
+        }
+      }
+
+      // LOAD INCOMING ORDERS
+      async function loadOrders() {
+        try {
+          const res = await fetch("/api/admin/orders");
+          const orders = await res.json();
+          const body = document.getElementById("orderBody");
+          body.innerHTML = orders
+            .map(
+              (o) => `
+                <tr>
+                    <td>${o.customer_name}</td>
+                    <td>${o.dorm_block}</td>
+                    <td>${o.item_id}</td>
+                    <td><span style="color: #d4af37">${o.order_status || "Pending"}</span></td>
+                </tr>
+            `,
+            )
+            .join("");
+        } catch (err) {
+          console.error("Error loading orders:", err);
+        }
+      }
+
+      // ADD FOOD FORM SUBMISSION
+      document.getElementById("foodForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const data = {
+          name: document.getElementById("foodName").value,
+          description: document.getElementById("foodDesc").value,
+          price: document.getElementById("foodPrice").value,
+          image_url: document.getElementById("foodImage").value,
+          category: document.getElementById("foodCategory").value,
+        };
+
+        try {
+          const res = await fetch("/api/admin/menu", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          if (res.ok) {
+            alert("Food Added Successfully!");
+            document.getElementById("foodForm").reset();
+            loadAdminMenu(); // Refresh the list without reloading page
+          }
+        } catch (err) {
+          alert("Error adding food.");
+        }
+      };
+
+      // INITIAL DATA LOAD
+      loadAdminMenu();
+      loadOrders();
+
+      // Refresh orders every 30 seconds
+      setInterval(loadOrders, 30000);
+    </script>
+  </body>
+</html>

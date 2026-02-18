@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GADEM | Elevate Your Hunger</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syne:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --olive: #556b2f;
+        --deep-olive: #2d361e;
+        --black: #080808;
+        --soft-black: #121212;
+        --gold: #d4af37;
+        --white: #f5f5f5;
+        --grey: #888;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: var(--black);
+        color: var(--white);
+        font-family: "Space Grotesk", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family: "Syne", sans-serif;
+        text-transform: uppercase;
+      }
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30px 6%;
+        z-index: 2000;
+        background: linear-gradient(to bottom, var(--black), transparent);
+        transition: 0.4s;
+      }
+      nav.scrolled {
+        padding: 15px 6%;
+        background: rgba(8, 8, 8, 0.95);
+        backdrop-filter: blur(10px);
+      }
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      .logo span {
+        color: var(--olive);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--white);
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        font-weight: 500;
+        opacity: 0.6;
+        transition: 0.3s;
+      }
+      .nav-links a:hover {
+        opacity: 1;
+        color: var(--olive);
+      }
+
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 0 8%;
+        position: relative;
+      }
+      .hero-text {
+        position: relative;
+        z-index: 10;
+      }
+      .hero h1 {
+        font-size: clamp(4rem, 12vw, 9rem);
+        line-height: 0.9;
+        margin-bottom: 20px;
+      }
+      .hero h1 span {
+        display: block;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--olive);
+      }
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 450px;
+        color: var(--grey);
+        margin-bottom: 30px;
+      }
+
+      .hero-img {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-40%);
+        width: 45%;
+        height: 70%;
+        background: url("https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80")
+          center/cover;
+        filter: grayscale(1) contrast(1.2);
+        opacity: 0.4;
+        border-radius: 20px 0 0 20px;
+      }
+
+      .philosophy {
+        padding: 150px 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #222;
+      }
+      .phi-card {
+        max-width: 500px;
+      }
+      .phi-card h2 {
+        font-size: 3rem;
+        color: var(--olive);
+        margin-bottom: 20px;
+      }
+
+      .menu-grid {
+        padding: 100px 8%;
+      }
+      .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 40px;
+        margin-top: 30px;
+      }
+
+      .item-card {
+        background: var(--soft-black);
+        padding: 25px;
+        border-radius: 4px;
+        border-left: 4px solid var(--deep-olive);
+        transition: 0.5s;
+        cursor: pointer;
+      }
+      .item-card:hover {
+        background: var(--deep-olive);
+        transform: scale(1.02);
+      }
+      .food-thumb {
+        width: 100%;
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+        margin-bottom: 15px;
+        border-radius: 2px;
+        filter: grayscale(0.3);
+        transition: 0.5s;
+      }
+      .item-card:hover .food-thumb {
+        filter: grayscale(0);
+      }
+      .item-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+      }
+      .item-card .price {
+        font-weight: 700;
+        color: var(--olive);
+        font-size: 1.2rem;
+        margin-top: 10px;
+      }
+      .item-card:hover .price {
+        color: var(--white);
+      }
+
+      .how-it-works {
+        padding: 100px 8%;
+        background: #0a0a0a;
+      }
+      .step {
+        display: flex;
+        padding: 40px 0;
+        border-bottom: 1px solid #1a1a1a;
+      }
+      .step-num {
+        font-size: 4rem;
+        font-weight: 800;
+        color: var(--deep-olive);
+        width: 100px;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(10px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 3000;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal {
+        background: var(--soft-black);
+        width: 90%;
+        max-width: 500px;
+        padding: 40px;
+        border: 1px solid var(--olive);
+        position: relative;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        color: var(--olive);
+      }
+      .form-group input {
+        width: 100%;
+        padding: 15px;
+        background: #000;
+        border: 1px solid #333;
+        color: white;
+        font-family: inherit;
+      }
+      .btn-main {
+        padding: 20px 50px;
+        background: var(--olive);
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 100px;
+        transition: 0.3s;
+        cursor: pointer;
+        border: none;
+      }
+      .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        cursor: pointer;
+        color: var(--grey);
+      }
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 1s all ease;
+      }
+      .revealed {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="modal-overlay" id="orderModal">
+      <div class="modal">
+        <div class="close-modal" onclick="closeModal()">✕</div>
+        <h2 id="modalTitle">Secure Your Meal</h2>
+        <p style="margin-bottom: 25px; color: #888" id="selectedItemName">
+          Selected: Loading...
+        </p>
+        <form id="orderForm">
+          <input type="hidden" id="itemIdInput" />
+          <div class="form-group">
+            <label>FULL NAME</label>
+            <input
+              type="text"
+              id="nameInput"
+              placeholder="Abebe Kebede"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>PHONE NUMBER</label>
+            <input type="tel" id="phoneInput" placeholder="09..." required />
+          </div>
+          <div class="form-group">
+            <label>DORM BLOCK / ROOM</label>
+            <input
+              type="text"
+              id="dormInput"
+              placeholder="Block 14, Room 102"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-main" style="width: 100%">
+            Confirm Order
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <nav id="navbar">
+      <div class="logo">GADEM<span>.</span></div>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#menu">VIBES</a></li>
+          <li><a href="#how">PROCESS</a></li>
+        </ul>
+        <a
+          href="#menu"
+          class="btn-main"
+          style="padding: 10px 25px; font-size: 0.7rem"
+          >Order Now</a
+        >
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>GADEM <span>DELIVERY</span></h1>
+        <p>
+          Wolkite University's premium aesthetic food connection. We deliver a
+          lifestyle.
+        </p>
+        <a href="#menu" class="btn-main">Explore Menu</a>
+      </div>
+      <div class="hero-img"></div>
+    </section>
+
+    <section class="menu-grid" id="menu">
+      <h2 style="font-size: 3rem; margin-bottom: 20px" data-reveal>
+        🔥 Daily Specials
+      </h2>
+      <div class="grid-container" id="specialsContainer">
+        <p style="color: #444">Curating today's vibes...</p>
+      </div>
+
+      <h2
+        style="font-size: 3rem; margin-top: 80px; margin-bottom: 20px"
+        data-reveal
+      >
+        🍔 All Day Basics
+      </h2>
+      <div class="grid-container" id="basicsContainer">
+        <p style="color: #444">Loading essentials...</p>
+      </div>
+    </section>
+
+    <section class="how-it-works" id="how">
+      <h2 style="margin-bottom: 50px" data-reveal>How Gadem Works</h2>
+      <div class="step" data-reveal>
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Choose Vibe</h3>
+          <p>Browse curated daily menus.</p>
+        </div>
+      </div>
+      <div class="step" data-reveal>
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Rapid Move</h3>
+          <p>Optimized for WKU campus routes.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      style="
+        padding: 50px 8%;
+        text-align: center;
+        font-size: 0.8rem;
+        color: #444;
+      "
+    >
+      &copy; 2026 GADEM DELIVERY. WOLKITE UNIVERSITY.
+    </footer>
+
+    <script>
+      // 1. SCROLL & REVEAL LOGIC
+      window.addEventListener("scroll", () => {
+        const nav = document.getElementById("navbar");
+        if (window.scrollY > 50) nav.classList.add("scrolled");
+        else nav.classList.remove("scrolled");
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("revealed");
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document
+        .querySelectorAll("[data-reveal]")
+        .forEach((el) => observer.observe(el));
+
+      // 2. FETCH AND SORT MENU
+      async function fetchMenu() {
+        try {
+          const response = await fetch("/api/menu");
+          const menuItems = await response.json();
+
+          const specialsContainer =
+            document.getElementById("specialsContainer");
+          const basicsContainer = document.getElementById("basicsContainer");
+
+          specialsContainer.innerHTML = "";
+          basicsContainer.innerHTML = "";
+
+          menuItems.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "item-card";
+            card.setAttribute("data-reveal", "");
+            card.onclick = () => openModal(item.id, item.name);
+
+            // Image Logic
+            const imgUrl =
+              item.image_url ||
+              "https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?q=80&w=600&auto=format&fit=crop";
+
+            card.innerHTML = `
+                <div class="food-thumb" style="background-image: url('${imgUrl}')"></div>
+                <h3>${item.name}</h3>
+                <p style="color: var(--grey); font-size: 0.9rem;">${item.description}</p>
+                <p class="price">${item.price} ETB</p>
+            `;
+
+            if (item.category === "Special") {
+              specialsContainer.appendChild(card);
+            } else {
+              basicsContainer.appendChild(card);
+            }
+            observer.observe(card);
+          });
+        } catch (error) {
+          console.error("Error:", error);
+        }
+      }
+
+      // 3. MODAL & ORDER LOGIC
+      const modal = document.getElementById("orderModal");
+      const itemNameDisplay = document.getElementById("selectedItemName");
+      const itemIdInput = document.getElementById("itemIdInput");
+
+      function openModal(id, name) {
+        modal.classList.add("active");
+        itemNameDisplay.innerText = `Selected: ${name}`;
+        itemIdInput.value = id;
+      }
+
+      function closeModal() {
+        modal.classList.remove("active");
+      }
+
+      document
+        .getElementById("orderForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const orderData = {
+            customer_name: document.getElementById("nameInput").value,
+            phone_number: document.getElementById("phoneInput").value,
+            dorm_block: document.getElementById("dormInput").value,
+            item_id: itemIdInput.value,
+          };
+
+          const res = await fetch("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(orderData),
+          });
+
+          if (res.ok) {
+            alert("Gadem Order Received! Stay in your dorm, we are coming.");
+            closeModal();
+            e.target.reset();
+          }
+        });
+
+      fetchMenu();
+    </script>
+  </body>
+</html>
